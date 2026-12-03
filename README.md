@@ -21,6 +21,23 @@ In order to trigger them a new `release` has to be created on GH releases [page]
 `Draft a new release` and enter the new release tag or pick if from the list of existing tags, target to `master` and `Generate release notes` before hitting `Publish release`.
 Validate on the GH actions [page](https://github.com/adzerk/adzerk-api-specification/actions) that the workflows executed successfully.
 
+### Approving the npm release
+
+The [Publish Decision Spec Packages](./.github/workflows/publish-decision-spec-packages.yml) workflow doesn't publish `@adzerk/api-decision-js` to npm directly. It runs `npm stage publish`, which uploads the version to npm as a *staged* package that isn't public yet. It authenticates with npm [Trusted Publishing](https://docs.npmjs.com/trusted-publishers) (OIDC), so it doesn't use an npm token. The same workflow then publishes the package to GitHub Packages straight away.
+
+After the workflow passes, find the staged version and approve it. Approval asks for your npm 2FA code:
+
+```sh
+$ npm stage list @adzerk/api-decision-js
+$ npm stage approve <stage-id>
+```
+
+To check the package before you approve it, use `npm stage download <stage-id>`. To discard it, use `npm stage reject <stage-id>`.
+
+- You need write access to `@adzerk/api-decision-js` on npm, and 2FA on your npm account.
+- The trusted publisher for this repository on npm must allow staged publishing (`--allow-stage-publish`). If you rename the workflow file, update the trusted publisher too.
+- The release tag is the package version (for example, `v1.0.31` is staged as `1.0.31`), so use final versions only: npm refuses to stage a prerelease version without a dist-tag.
+
 ## Sample Invocations
 
 ### Decision SDK
