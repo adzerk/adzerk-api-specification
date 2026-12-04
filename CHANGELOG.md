@@ -7,12 +7,47 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.32] - 2026-12-04
+
 ### Changed
 
-- [MGMT-1394] Updated `@openapitools/openapi-generator-cli` to 2.42.2 and added `overrides` for `get-uri` (8.0.2) and `glob` (14.0.6). This fixes the open Dependabot alerts in the build tooling (`shell-quote`, `axios`, `follow-redirects`, `ip-address`, `basic-ftp`, `brace-expansion`, `minimatch` and `glob`). The generator itself stays at 5.1.0, so the generated clients don't change.
-- [MGMT-1388] The Publish Decision Spec Packages workflow stages `@adzerk/api-decision-js` on npm with `npm stage publish` instead of publishing it. A maintainer approves each staged version with 2FA (`npm stage approve <stage-id>`) before it is public. See "Releasing" in the README.
+- [MGMT-1394] Updated `@openapitools/openapi-generator-cli` to 2.42.2 and added `overrides` for `get-uri` (8.0.2) and `glob` (14.0.6). This fixes the open Dependabot alerts in the build tooling (`shell-quote`, `axios`, `follow-redirects`, `ip-address`, `basic-ftp`, `brace-expansion`, `minimatch` and `glob`). The generator itself stays at 5.1.0, so the generated clients don't change. By [@honeycomb-cheesecake](https://github.com/honeycomb-cheesecake).
 
-## [1.0.27] - 2026-06-12
+## [1.0.31] - 2026-12-04
+
+### Changed
+
+- [MGMT-1388] The Publish Decision Spec Packages workflow stages `@adzerk/api-decision-js` on npm with `npm stage publish` instead of publishing it. A maintainer approves each staged version with 2FA (`npm stage approve <stage-id>`) before it is public. See "Releasing" in the README. By [@honeycomb-cheesecake](https://github.com/honeycomb-cheesecake).
+
+## [1.0.30] - 2026-08-13
+
+### Changed
+
+- [MGMT-736] `npm run build-decision-typescript` now type-checks the generated TypeScript (new `typecheck-decision-typescript` script), instead of only the publish workflow doing so. By [@tomascasas](https://github.com/tomascasas).
+
+### Fixed
+
+- [MGMT-736] The TypeScript post-processors now fix the invalid code the generator emits for `oneOf`-of-primitives properties: `AdQueryOperator.eq` in the Decision spec, and `CreativeTemplateUpdateOperation.Path` in the Management spec (new post-processor). Both now pass the raw value through. By [@tomascasas](https://github.com/tomascasas).
+
+## [1.0.29] - 2026-08-12
+
+### Added
+
+- [MGMT-736] `AdQuery`, `AdQueryOperator` and `AdQueryOperatorIn` schemas for `Placement.adQuery`, and a `ContentData` schema for `Content.data`. They replace untyped `object` placeholders. By [@tomascasas](https://github.com/tomascasas).
+- [MGMT-736] `DecisionArray` schema: `DecisionResponse.decisions` is again `oneOf: [Decision, DecisionArray]`, because a placement can return one decision or an array of them. `generateAliasAsModel` is on for all Decision generators, so `DecisionArray` is generated as a model. By [@tomascasas](https://github.com/tomascasas).
+
+### Fixed
+
+- [MGMT-736] A TypeScript post-processor (`fix-generated-typescript.js`) corrects the invalid (de)serializer code the generator emits for the `decisions` map. By [@tomascasas](https://github.com/tomascasas).
+- [MGMT-736] The Publish Decision Spec Packages workflow has `packages: write`, so it can publish to GitHub Packages. By [@tomascasas](https://github.com/tomascasas).
+
+## [1.0.28] - 2026-07-20
+
+### Fixed
+
+- [SUPPORT-1613] Reverted the `decisions` `additionalProperties` to a plain object type, because codegen 5.1.0 doesn't support `oneOf`/nullable `Decision` references. By [@tomascasas](https://github.com/tomascasas).
+
+## [1.0.27] - 2026-06-16
 
 ### Fixed
 
