@@ -53,13 +53,17 @@ jobs:
         run: npm pkg set "version"="${GITHUB_REF_NAME}"
 
       - id: b5abe142-c11f-4951-8809-4bc118b4027d
-        name: Publish Package to NPM
+        # Stage the package instead of publishing it. A maintainer must approve
+        # the staged version with 2FA (npm stage approve <stage-id>) before it is
+        # public. npm authenticates with Trusted Publishing (OIDC), so no npm
+        # token is needed. See "Releasing" in README.md.
+        name: Stage Package on NPM (Trusted Publishing / OIDC)
         env:
           NPM_REGISTRY: registry.npmjs.org
         working-directory: ${{ env.WORKINGDIRECTORY_DECISION }}
         run: |
-          echo "Publishing tag ${GITHUB_REF_NAME} to ${NPM_REGISTRY}."
-          npm publish --provenance --access=public
+          echo "Staging tag ${GITHUB_REF_NAME} on ${NPM_REGISTRY}."
+          npm stage publish --provenance --access=public
 
       - id: c3c47fb3-2620-4dd1-898b-e867303278ea
         name: Publish Package to GitHub Packages

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- [MGMT-1388] The Publish Decision Spec Packages workflow stages `@adzerk/api-decision-js` on npm with `npm stage publish` instead of publishing it. A maintainer approves each staged version with 2FA (`npm stage approve <stage-id>`) before it is public. See "Releasing" in the README.
+
 ## [1.0.27] - 2026-06-12
 
 ### Fixed
