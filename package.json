@@ -35,7 +35,11 @@
   },
   "homepage": "https://github.com/adzerk/adzerk-api-specification#readme",
   "devDependencies": {
-    "@openapitools/openapi-generator-cli": "^2.15.3",
+    "@openapitools/openapi-generator-cli": "^2.42.2",
     "typescript": "5.2.2"
+  },
+  "overrides": {
+    "get-uri": "8.0.2",
+    "glob": "14.0.6"
   }
 }

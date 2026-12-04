@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- [MGMT-1394] Updated `@openapitools/openapi-generator-cli` to 2.42.2 and added `overrides` for `get-uri` (8.0.2) and `glob` (14.0.6). This fixes the open Dependabot alerts in the build tooling (`shell-quote`, `axios`, `follow-redirects`, `ip-address`, `basic-ftp`, `brace-expansion`, `minimatch` and `glob`). The generator itself stays at 5.1.0, so the generated clients don't change.
 - [MGMT-1388] The Publish Decision Spec Packages workflow stages `@adzerk/api-decision-js` on npm with `npm stage publish` instead of publishing it. A maintainer approves each staged version with 2FA (`npm stage approve <stage-id>`) before it is public. See "Releasing" in the README.
 
 ## [1.0.27] - 2026-06-12
