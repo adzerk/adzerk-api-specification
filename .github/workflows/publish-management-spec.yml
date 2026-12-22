@@ -23,6 +23,7 @@ jobs:
         with:
           name: developer-exp-management-api-spec-hosting
           template: management/cloud-formation-stack.yml
+          parameter-overrides: "CloudFrontDistributionId=${{ secrets.SPEC_DISTRIBUTION_ID }},AccessLogsBucketName=${{ secrets.SPEC_ACCESS_LOGS_BUCKET }}"
           tags: '[{"Key": "BillingGroup", "Value": "Developer Experience"}]'
           no-fail-on-empty-changeset: 1
 

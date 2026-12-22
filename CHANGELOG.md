@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- [PE-3657] Updated the hosting configuration for the Management API specification. By [@honeycomb-cheesecake](https://github.com/honeycomb-cheesecake).
+
 ## [1.0.32] - 2026-12-04
 
 ### Changed
