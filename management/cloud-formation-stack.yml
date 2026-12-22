@@ -43,6 +43,16 @@ Resources:
             Condition:
               StringEquals:
                 AWS:SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${CloudFrontDistributionId}'
+          - Sid: DenyUnencryptedTraffic
+            Effect: Deny
+            Principal: '*'
+            Action: s3:*
+            Resource:
+              - !GetAtt ManagementApiSpecHostingBucket.Arn
+              - !Sub '${ManagementApiSpecHostingBucket.Arn}/*'
+            Condition:
+              Bool:
+                aws:SecureTransport: 'false'
 
   ManagementApiSpecAccessLogsSource:
     Type: AWS::Logs::DeliverySource
