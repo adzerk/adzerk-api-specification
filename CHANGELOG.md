@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.36] - 2026-12-22
+
+### Changed
+
+- [PE-3657] Simplified the hosting configuration for the Management API specification. By [@honeycomb-cheesecake](https://github.com/honeycomb-cheesecake).
+
 ## [1.0.35] - 2026-12-22
 
 ### Changed
@@ -285,6 +291,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [sc-48140] CI/CD workflow that allows for Typescript implementation of the api spec to be deployed as a package to a npm registry (currently a dry-run). By [@honeycomb-cheesecake](https://github.com/honeycomb-cheesecake).
 
 [Unreleased]: https://github.com/adzerk/adzerk-api-specification/compare/v1.0.34...HEAD
+[1.0.36]: https://github.com/adzerk/adzerk-api-specification/compare/v1.0.35...v1.0.36
 [1.0.35]: https://github.com/adzerk/adzerk-api-specification/compare/v1.0.34...v1.0.35
 [1.0.34]: https://github.com/adzerk/adzerk-api-specification/compare/v1.0.33...v1.0.34
 [1.0.33]: https://github.com/adzerk/adzerk-api-specification/compare/v1.0.32...v1.0.33
