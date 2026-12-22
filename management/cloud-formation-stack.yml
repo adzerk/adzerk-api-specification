@@ -12,10 +12,13 @@ Resources:
     Type: AWS::S3::Bucket
     DeletionPolicy: Retain
     Properties:
-      AccessControl: PublicRead
+      AccessControl: Private
       BucketName: developer-exp-management-api-specification
-      WebsiteConfiguration:
-        IndexDocument: openapi-3.yaml
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
 
   ManagementApiSpecOriginAccessControl:
     Type: AWS::CloudFront::OriginAccessControl
@@ -112,9 +115,3 @@ Resources:
 Outputs:
   OriginAccessControlId:
     Value: !GetAtt ManagementApiSpecOriginAccessControl.Id
-  WebsiteURL:
-    Value:
-      'Fn::GetAtt':
-        - ManagementApiSpecHostingBucket
-        - WebsiteURL
-    Description: URL for website hosted on S3

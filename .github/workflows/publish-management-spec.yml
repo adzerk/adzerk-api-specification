@@ -34,10 +34,10 @@ jobs:
       # - name: Publish latest specifications to S3
       #   run: |
       #     cd management
-      #     aws s3 cp . s3://developer-exp-management-api-specification --recursive --exclude "*" --include "*.yaml" --acl "public-read"
+      #     aws s3 cp . s3://developer-exp-management-api-specification --recursive --exclude "*" --include "*.yaml"
 
       - name: Publish tagged version to S3
         if: startsWith(github.ref, 'refs/tags/v')
         run: |
           cd management
-          aws s3 cp . s3://developer-exp-management-api-specification/${GITHUB_REF##*/}/ --recursive --exclude "*" --include "*.yaml" --acl "public-read"
+          aws s3 cp . s3://developer-exp-management-api-specification/${GITHUB_REF##*/}/ --recursive --exclude "*" --include "*.yaml"
