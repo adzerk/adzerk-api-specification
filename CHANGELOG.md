@@ -13,6 +13,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - [PE-3657] Updated the hosting configuration for the Management API specification. By [@honeycomb-cheesecake](https://github.com/honeycomb-cheesecake).
 
+## [1.0.33] - 2026-12-08
+
+### Changed
+
+- Updated `minimatch` from 11.0.9 to 11.0.10 in the build tooling. By [@dependabot](https://github.com/apps/dependabot).
+
 ## [1.0.32] - 2026-12-04
 
 ### Changed
@@ -274,6 +280,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 [Unreleased]: https://github.com/adzerk/adzerk-api-specification/compare/v1.0.34...HEAD
 [1.0.34]: https://github.com/adzerk/adzerk-api-specification/compare/v1.0.33...v1.0.34
+[1.0.33]: https://github.com/adzerk/adzerk-api-specification/compare/v1.0.32...v1.0.33
 [1.0.32]: https://github.com/adzerk/adzerk-api-specification/compare/v1.0.31...v1.0.32
 [1.0.31]: https://github.com/adzerk/adzerk-api-specification/compare/v1.0.30...v1.0.31
 [1.0.30]: https://github.com/adzerk/adzerk-api-specification/compare/v1.0.29...v1.0.30
